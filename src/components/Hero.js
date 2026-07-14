@@ -1,14 +1,16 @@
 'use client';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { ArrowDown } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 
 export default function Hero() {
     const { t, language } = useLanguage();
+    const [showContactModal, setShowContactModal] = useState(false);
 
     return (
-        <section className="relative min-h-screen flex items-start justify-center overflow-hidden bg-background pt-32 md:pt-40">
+        <section className="relative flex items-start justify-center overflow-hidden bg-background pt-32 pb-12 md:pt-40 md:pb-16">
             {/* Background Gradient */}
             <div className="absolute inset-0 bg-gradient-radial from-primary/10 via-background to-background pointer-events-none" />
 
@@ -40,13 +42,12 @@ export default function Hero() {
                         >
                             {t.hero.downloadCv}
                         </a>
-                        <a
-                            href="https://t.me/dev_sharks"
-                            target="_blank"
+                        <button
+                            onClick={() => setShowContactModal(true)}
                             className="px-8 py-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 text-white border border-secondary/50 transition-all backdrop-blur-sm flex items-center justify-center active:scale-95"
                         >
                             {t.hero.contactMe}
-                        </a>
+                        </button>
                     </div>
                 </motion.div>
 
@@ -58,8 +59,8 @@ export default function Hero() {
                 >
                     <div className="relative w-64 h-64 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-secondary/20 shadow-2xl shadow-primary/20">
                         <Image
-                            src="/images/dev-photo.png"
-                            alt="Pavel Sharko"
+                            src="/images/sergo_cv_photo.png"
+                            alt="Sergey Sharko"
                             fill
                             className="object-cover"
                             priority
@@ -75,6 +76,39 @@ export default function Hero() {
             >
                 <ArrowDown className="w-6 h-6" />
             </motion.div>
+
+            <AnimatePresence>
+                {showContactModal && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowContactModal(false)}>
+                        <motion.div 
+                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            className="bg-background border border-secondary/30 p-8 rounded-2xl shadow-2xl max-w-sm w-full relative"
+                            onClick={e => e.stopPropagation()}
+                        >
+                            <button 
+                                className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/20"
+                                onClick={() => setShowContactModal(false)}
+                                aria-label="Close"
+                            >
+                                ✕
+                            </button>
+                            <h3 className="text-2xl font-bold mb-6">{t.hero.contactMe}</h3>
+                            <div className="space-y-6">
+                                <div>
+                                    <p className="text-sm text-muted-foreground mb-1">Телефон / Phone</p>
+                                    <a href="tel:+79827798023" className="text-lg font-medium text-primary hover:underline">+7 (982) 779-80-23</a>
+                                </div>
+                                <div>
+                                    <p className="text-sm text-muted-foreground mb-1">Email</p>
+                                    <a href="mailto:pushkin.02.72@gmail.com" className="text-lg font-medium text-primary hover:underline">pushkin.02.72@gmail.com</a>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </section>
     );
 }
