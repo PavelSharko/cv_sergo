@@ -30,8 +30,11 @@ export default function Hero() {
                             {t.hero.titleHighlight}
                         </span>
                     </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
+                    <p className="text-lg md:text-xl text-muted-foreground mb-4 max-w-lg leading-relaxed">
                         {t.hero.description}
+                    </p>
+                    <p className="text-lg md:text-xl font-medium text-primary mb-8 bg-primary/10 inline-block px-4 py-2 rounded-lg border border-primary/20 shadow-sm">
+                        {t.hero.salary}
                     </p>
                     <div className="flex flex-wrap gap-4">
                         <a

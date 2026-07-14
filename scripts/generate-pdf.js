@@ -35,7 +35,7 @@ async function run() {
 
         doc.fontSize(10).fillColor('black').text(`Email: pushkin.02.72@gmail.com | Phone: +79827798023`);
         doc.moveDown(0.2);
-        doc.text(lang === 'ru' ? 'г. Тюмень. Зарплатные ожидания: 70 000 — 120 000 руб.' : 'Tyumen, Russia. Salary expectations: 70 000 — 120 000 RUB.');
+        doc.text(`${data.contact.description} ${data.hero.salary}`);
         doc.moveDown(1.5);
 
         const addSection = (title, text) => {

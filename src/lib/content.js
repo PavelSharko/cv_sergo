@@ -5,6 +5,7 @@ export const content = {
             title: "Sergey",
             titleHighlight: "Sharko",
             description: "Highly qualified engineer with dual specialized education (GPA 4.3), Master's degree in Well Workover from TIU taught in English, and an advanced IT stack. Combining the classical engineering school (AutoCAD, Kompas-3D, ESKD) with modern automation methods of calculation and data analysis through AI and CLI.",
+            salary: "Desired income level: 70,000 — 120,000 RUB",
             downloadCv: "Download CV",
             contactMe: "Contact Me"
         },
@@ -112,7 +113,7 @@ export const content = {
         },
         contact: {
             title: "Let's Connect",
-            description: "Tyumen. Ready for full-time, office work, field visits, business trips, and fly-in/fly-out method (Priority - Tyumen and Tyumen region). Salary expectations: 70 000 — 120 000 RUB.",
+            description: "Tyumen. Ready for full-time, office work, field visits, business trips, and fly-in/fly-out method (Priority - Tyumen and Tyumen region).",
             emailLabel: "Email",
             mobileLabel: "Mobile",
             locationLabel: "Location",
@@ -126,6 +127,7 @@ export const content = {
             title: "Сергей",
             titleHighlight: "Шарко",
             description: "Высококвалифицированный инженер с двойным профильным образованием (средний балл 4.3), степенью магистра ТИУ на английском языке (КРС) и продвинутым IT-стеком. Объединяю классическую инженерную школу (AutoCAD, Компас-3D, ЕСКД) с современными методами автоматизации расчетов через ИИ и CLI.",
+            salary: "Желаемый уровень дохода: 70 000 — 120 000 руб.",
             downloadCv: "Скачать резюме",
             contactMe: "Связаться со мной"
         },
@@ -233,7 +235,7 @@ export const content = {
         },
         contact: {
             title: "Связаться со мной",
-            description: "г. Тюмень. Готовность к полному дню, офисной работе, выездным объектам, командировкам и вахте. Зарплатные ожидания: 70 000 — 120 000 руб.",
+            description: "г. Тюмень. Готовность к полному дню, офисной работе, выездным объектам, командировкам и вахте.",
             emailLabel: "Email",
             mobileLabel: "Телефон",
             locationLabel: "Локация",
