@@ -1,9 +1,9 @@
 'use client';
-import { Mail, Phone, MapPin, Linkedin, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 
 export default function Contact() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     return (
         <footer className="py-20 bg-background border-t border-secondary/20">
@@ -14,12 +14,15 @@ export default function Contact() {
                         {t.contact.description}
                     </p>
                     <div className="flex gap-4">
-                        <a href="https://www.linkedin.com/in/pavelsharko-0555a535b" target="_blank" className="p-3 rounded-full bg-secondary/10 hover:bg-primary/20 hover:text-primary transition-colors">
-                            <Linkedin className="w-6 h-6" />
-                        </a>
-                        <a href="https://www.instagram.com/pavel_sharko_" target="_blank" className="p-3 rounded-full bg-secondary/10 hover:bg-primary/20 hover:text-primary transition-colors">
-                            <Instagram className="w-6 h-6" />
-                        </a>
+                        {language === 'ru' ? (
+                            <a href="https://vk.com/rybacop123" target="_blank" className="px-6 py-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 transition-colors flex items-center gap-2 font-medium">
+                                ВКонтакте
+                            </a>
+                        ) : (
+                            <a href="https://t.me/Cherchunya" target="_blank" className="px-6 py-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 transition-colors flex items-center gap-2 font-medium">
+                                Telegram
+                            </a>
+                        )}
                     </div>
                 </div>
 
@@ -30,7 +33,7 @@ export default function Contact() {
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">{t.contact.emailLabel}</p>
-                            <a href="mailto:pushkin.94.72@gmail.com" className="text-lg font-medium hover:text-primary transition-colors">pushkin.94.72@gmail.com</a>
+                            <a href="mailto:pushkin.02.72@gmail.com" className="text-lg font-medium hover:text-primary transition-colors">pushkin.02.72@gmail.com</a>
                         </div>
                     </div>
 
@@ -40,7 +43,7 @@ export default function Contact() {
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">{t.contact.mobileLabel}</p>
-                            <a href="tel:+79829240123" className="text-lg font-medium hover:text-primary transition-colors">+7 982 924 01 23</a>
+                            <a href="tel:+79827798023" className="text-lg font-medium hover:text-primary transition-colors">+7 982 779 80 23</a>
                         </div>
                     </div>
 
